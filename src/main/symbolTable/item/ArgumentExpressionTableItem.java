@@ -12,8 +12,21 @@ public class ArgumentExpressionTableItem extends SymbolTableItem {
         this.argumentExpression = argumentExpression;
     }
 
+
+
     @Override
     public String getKey() {
-        return START_KEY+argumentExpression.getName();
+//        var declarationSpecifiers=declaration.getDeclarationSpecifiers_();
+//        var declarationSpecifierList=declarationSpecifiers.getDeclarationSpecifier_();
+//        String variable_name="";
+//        for(var declarationSpecifier :declarationSpecifierList){
+//            if(declarationSpecifier instanceof  IdentifierType){
+//                variable_name=((IdentifierType) declarationSpecifier).getIdentifierNode().getName();
+//            }
+//        }
+
+            return START_KEY+argumentExpression.getName();
+
+
     }
 }

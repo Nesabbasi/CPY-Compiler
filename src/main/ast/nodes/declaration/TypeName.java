@@ -21,6 +21,8 @@ public class TypeName extends Node {
         this.specifierQualifierList = specifierQualifierList;
     }
 
+
+
     AbstractDeclarator abstractDeclarator;
 
     public SpecifierQualifierList getSpecifierQualifierList() {

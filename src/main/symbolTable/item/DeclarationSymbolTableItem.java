@@ -22,7 +22,6 @@ public class DeclarationSymbolTableItem extends SymbolTableItem {
         this.identifierNode = identifierNode;
         this.declarationSpecifiers = declarationSpecifiers;
     }
-
     @Override
     public Integer getCount() {
         return count;
@@ -50,7 +49,7 @@ public class DeclarationSymbolTableItem extends SymbolTableItem {
     public Declaration getDeclaration() {
         return declaration;
     }
-     public DeclarationSpecifier getType(){return  declarationSpecifiers.getDeclarationSpecifier_().get(0);}
+
     public void setDeclaration(Declaration declaration) {
         this.declaration = declaration;
     }
@@ -79,6 +78,7 @@ public class DeclarationSymbolTableItem extends SymbolTableItem {
         this.declarationSpecifiers = declarationSpecifiers;
     }
 
+
     public DeclarationSymbolTableItem(IdentifierNode identifierNode, DeclarationSpecifiers currentDeclarationSpecifier) {
         this.identifierNode = identifierNode;
         this.declarationSpecifiers=currentDeclarationSpecifier;
@@ -86,8 +86,34 @@ public class DeclarationSymbolTableItem extends SymbolTableItem {
 
     private DeclarationSpecifiers declarationSpecifiers;
 
+//
+//    public FunctionDefinition getFuncDec() {
+//        return funcDec;
+//    }
+//
+//    public void setFuncDec(FunctionDefinition funcDec) {
+//        this.funcDec = funcDec;
+//    }
+//
+//    private FunctionDefinition funcDec;
+//
+//    public DeclarationSymbolTableItem(FunctionDefinition funcDec) {
+//        this.funcDec = funcDec;
+//    }
+
     @Override
     public String getKey() {
-        return START_KEY + identifierNode.getName();
+//        var declarationSpecifiers=declaration.getDeclarationSpecifiers_();
+//        var declarationSpecifierList=declarationSpecifiers.getDeclarationSpecifier_();
+//        String variable_name="";
+//        for(var declarationSpecifier :declarationSpecifierList){
+//            if(declarationSpecifier instanceof  IdentifierType){
+//                variable_name=((IdentifierType) declarationSpecifier).getIdentifierNode().getName();
+//            }
+//        }
+
+            return START_KEY + identifierNode.getName();
+
+
     }
 }

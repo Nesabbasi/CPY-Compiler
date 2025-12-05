@@ -13,5 +13,9 @@ public abstract class JumpStatement extends Statement {
     }
 
     Expression expression;
+//    @Override
+//    public <T> T accept(IVisitor<T> visitor) {
+//        return visitor.visit(this);
+//    }
 }
 

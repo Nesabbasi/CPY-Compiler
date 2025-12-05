@@ -5,15 +5,6 @@ import main.ast.nodes.declaration.FunctionDefinition;
 public abstract class SymbolTableItem {
     public abstract String getKey();
 
-    public boolean isInjected() {
-        return injected;
-    }
-
-    public void setInjected(boolean injected) {
-        this.injected = injected;
-    }
-
-    private boolean injected;
     public boolean isUsed() {
         return used;
     }
@@ -30,15 +21,7 @@ public abstract class SymbolTableItem {
        // this.count = count;
     }
 
-    public boolean isInitialized() {
-        return initialized;
-    }
 
-    public void setInitialized(boolean initialized) {
-        this.initialized = initialized;
-    }
-
-    private boolean initialized=false;
     private boolean used=false;
 
     public  FunctionDefinition getFuncDec(){return  new FunctionDefinition();}

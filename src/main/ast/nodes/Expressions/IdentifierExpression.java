@@ -5,11 +5,11 @@ import main.visitor.IVisitor;
 
 public class IdentifierExpression extends Expression{
     public IdentifierExpression( String identifierName) {
+        //this.leftOperand = leftOperand;
         this.identifierNode=new IdentifierNode(identifierName);
+        //this.rightOperand = rightOperand;
     }
-    public IdentifierExpression( String identifierName,int line) {
-        this.identifierNode=new IdentifierNode(identifierName,line);
-    }
+
     public IdentifierNode getIdentifierNode() {
         return identifierNode;
     }
@@ -18,9 +18,19 @@ public class IdentifierExpression extends Expression{
         this.identifierNode = identifierNode;
     }
 
+    //    public void setRightOperand(Expression rightOperand) {
+//        this.rightOperand = rightOperand;
+//    }
     IdentifierNode identifierNode;
 
-    @Override
+//   private Expression rightOperand;
+//
+//    public void setLeftOperand(Expression leftOperand) {
+//        this.leftOperand = leftOperand;
+//    }
+//
+//    private Expression leftOperand;
+        @Override
     public <T> T accept(IVisitor<T> visitor) {
         return visitor.visit(this);
     }

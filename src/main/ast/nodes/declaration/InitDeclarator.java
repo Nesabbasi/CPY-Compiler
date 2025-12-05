@@ -21,7 +21,6 @@ public class InitDeclarator extends Node {
     private Initializer initializer;
 
     public InitDeclarator() {
-       // this.initializers = new ArrayList<>();
     }
 
     public AssignmentOperator getAssignmentOperator() {

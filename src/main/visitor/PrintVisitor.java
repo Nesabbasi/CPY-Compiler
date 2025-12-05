@@ -35,7 +35,6 @@ public class PrintVisitor extends Visitor<Void>{
     private BlockItem currentBlockItem;
     @Override
     public Void visit(Program program) {
-     //   System.out.println("Visiting Program");
         if (program.getTranslationUnit() != null)
             program.getTranslationUnit().accept(this);
         return null;
@@ -43,14 +42,12 @@ public class PrintVisitor extends Visitor<Void>{
 
     @Override
     public Void visit(TranslationUnit translationUnit) {
-       // System.out.println("New Scope: TranslationUnit");
         for (ExternalDeclaration exDec : translationUnit.getExternalDeclarations()) {
             if (exDec != null)
                 exDec.accept(this);
         }
         return null;
     }
-
 
     @Override
     public Void visit(IdentifierNode identifierNode) {
@@ -258,7 +255,7 @@ public class PrintVisitor extends Visitor<Void>{
             if (id != null)
                 id.accept(this);
         }
-      //  initDeclaratorList.getInitDeclaratorSingle().accept(this);
+        initDeclaratorList.getInitDeclaratorSingle().accept(this);
         return null;
     }
     private int countRelevantBlockItems(java.util.List <BlockItem> blockItemList) {

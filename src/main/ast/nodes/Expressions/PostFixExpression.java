@@ -6,9 +6,14 @@ public class PostFixExpression extends Expression{
     public PostFixExpression(Expression leftOperand, String operand) {
         this.leftOperand = leftOperand;
         this.operand = operand;
+      //  this.rightOperand = rightOperand;
     }
 
+//    public void setRightOperand(Expression rightOperand) {
+//        this.rightOperand = rightOperand;
+//    }
     String operand;
+//
 
     public Expression getLeftOperand() {
         return leftOperand;
@@ -21,6 +26,7 @@ public class PostFixExpression extends Expression{
     public void setOperand(String operand) {
         this.operand = operand;
     }
+//   private Expression rightOperand;
 
     public void setLeftOperand(Expression leftOperand) {
         this.leftOperand = leftOperand;

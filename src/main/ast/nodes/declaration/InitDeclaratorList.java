@@ -8,7 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InitDeclaratorList extends Node {
-    private List<InitDeclarator> InitDeclarators;
+  private List<InitDeclarator> InitDeclarators;
+
+    public void setInitDeclaratorSingle(InitDeclarator initDeclaratorSingle_) {
+        InitDeclaratorSingle = initDeclaratorSingle_;
+    }
 
     public void setCommaAvailable(boolean commaAvailable) {
         this.commaAvailable = commaAvailable;
@@ -25,6 +29,10 @@ public class InitDeclaratorList extends Node {
 
     public void setInitDeclarators(List<InitDeclarator> initDeclarator_) {
         InitDeclarators = initDeclarator_;
+    }
+
+    public InitDeclarator getInitDeclaratorSingle() {
+        return InitDeclaratorSingle;
     }
 
     private InitDeclarator InitDeclaratorSingle;

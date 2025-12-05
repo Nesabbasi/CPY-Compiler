@@ -1,7 +1,6 @@
 package main.ast.nodes.declaration;
 
 import main.ast.nodes.BlockItem;
-import main.ast.nodes.Specifiers.DeclarationSpecifier;
 import main.ast.nodes.Specifiers.DeclarationSpecifiers;
 import main.ast.nodes.Statements.CompoundStatement;
 import main.ast.nodes.Statements.Statement;
@@ -24,26 +23,9 @@ public class FunctionDefinition extends ExternalDeclaration {
     public CompoundStatement getFinalCompoundStatement2() {
         return finalCompoundStatement;
     }
-    public DeclarationSpecifier getReturnType(){return declarationSpecifiers.getDeclarationSpecifier_().get(0);}
+
     public void setFinalCompoundStatement(CompoundStatement finalCompoundStatement) {
         this.finalCompoundStatement = finalCompoundStatement;
-    }
-    public List<DeclarationSpecifier> getParameterDeclarationSpecifiers() {
-        List<DeclarationSpecifier> result = new ArrayList<>();
-
-        if (declarator_ == null || declarator_.getDirectDeclarator() == null)
-            return result;
-
-        ParaIdDeclarator paraIdDeclarator = (ParaIdDeclarator) declarator_.getDirectDeclarator();
-        if (paraIdDeclarator.getParameterList() == null)
-            return result;
-
-        for (ParameterDeclaration paramDecl : paraIdDeclarator.getParameterList().getParameterDeclarations()) {
-            if (paramDecl.getDeclarationSpecifiers() != null) {
-                result.add(paramDecl.getDeclarationSpecifiers().getDeclarationSpecifier_().get(0));
-            }
-        }
-        return result;
     }
 
     public SymbolTable getSymbol_table() {
@@ -106,6 +88,14 @@ public class FunctionDefinition extends ExternalDeclaration {
     public DeclarationList getDeclarationList() {
         return declarationList;
     }
+
+//    public List<DeclarationSpecifiers> getDeclarationSpecifiers() {
+//        return declarationSpecifiers;
+//    }
+
+//    public void setDeclarationSpecifiers(List<DeclarationSpecifiers> declarationSpecifiers) {
+//        this.declarationSpecifiers = declarationSpecifiers;
+//    }
 
     public Declarator getDeclarator_() {
         return declarator_;

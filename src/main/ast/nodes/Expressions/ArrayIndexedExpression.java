@@ -8,6 +8,10 @@ public class ArrayIndexedExpression extends Expression{
    private Expression outExpression;
     private Expression InExpression;
 
+//    //public BracedExpression(Expression expression) {
+//        this.expression = expression;
+//    }
+
     public ArrayIndexedExpression(Expression inExpression, Expression outExpression) {
         InExpression = inExpression;
         this.outExpression = outExpression;

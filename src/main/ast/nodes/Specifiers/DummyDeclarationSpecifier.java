@@ -7,6 +7,7 @@ import java.util.List;
 
 public class DummyDeclarationSpecifier extends DeclarationSpecifier{
     public DummyDeclarationSpecifier() {
+       // DeclarationSpecifier_=new ArrayList<>();
     }
 
     public boolean isTypedef() {
@@ -33,6 +34,12 @@ public class DummyDeclarationSpecifier extends DeclarationSpecifier{
         this.const_ = const_;
     }
 
+    //private List<DeclarationSpecifier> DeclarationSpecifier_;
+//    @Override
+//    public  void AddDeclarationSpecifier(DeclarationSpecifier ds){
+//        DeclarationSpecifier_.add(ds);
+//
+//    }
     @Override
     public <T> T accept(IVisitor<T> visitor) {
         return visitor.visit(this);

@@ -13,9 +13,6 @@ import main.ast.nodes.TypeSpecifiers.*;
 import main.ast.nodes.declaration.*;
 import main.ast.nodes.Specifiers.*;
 import main.ast.nodes.Statements.*;
-
-import java.util.List;
-
 public interface IVisitor<T> {
 
     T visit(Program program);
@@ -87,7 +84,6 @@ public interface IVisitor<T> {
     T visit(PostFixExpression postFixExpression);
     T visit(IfExpressionExpression ifExpressionExpression);
     T visit(IdentifierExpression identifierExpression);
-    T visit(IdentifierExpression identifierExpression, List<DeclarationSpecifier> list);
     T visit(ConstantExpression constantExpression);
     T visit(SpecifierQualifierList specifierQualifierList);
     T visit(TypeName typeName);
@@ -97,7 +93,6 @@ public interface IVisitor<T> {
     T visit(CastExpressionDigit castExpressionDigit);
     T visit(UnaryExpression unaryExpression);
     T visit(SimpleExpression simpleExpression);
-    T visit(SimpleExpression simpleExpression, List<DeclarationSpecifier> list);
     T visit(ArrayIndexedExpression arrayIndexedExpression);
     T visit(StringExpression stringExpression);
     T visit(TypeInExpression typeInExpression);
@@ -117,8 +112,5 @@ public interface IVisitor<T> {
     T visit(DirectAbstractFunction directAbstractFunction);
     T visit(NestedDirectAbstractArray nestedDirectAbstractArray);
     T visit(NestedDirectAbstractFunction nestedDirectAbstractFunction);
-    T visit(ProblemedType problemedType);
-    T visit(StringType stringType);
-    //public class ProblemedType
 
 }

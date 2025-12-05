@@ -61,6 +61,7 @@ public class InitializerList extends Node{
 
     private Designation designation;
 
+
     @Override
     public <T> T accept(IVisitor<T> visitor) {
         return visitor.visit(this);

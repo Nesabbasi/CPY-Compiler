@@ -5,7 +5,8 @@ import main.ast.nodes.declaration.TypeName;
 import main.visitor.IVisitor;
 
 public class TypeInExpression extends Expression{
-    TypeName typeName;
+
+TypeName typeName;
 
     public InitializerList getInitializerList() {
         return initializerList;
@@ -24,6 +25,9 @@ public class TypeInExpression extends Expression{
     }
 
     InitializerList initializerList;
+    //Expression expression;
+
+
 
     public TypeInExpression(InitializerList initializerList, TypeName typeName) {
         this.initializerList = initializerList;

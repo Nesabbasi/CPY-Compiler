@@ -14,6 +14,8 @@ import java.util.Stack;
 
 public class SymbolTable {
 
+    //Start of static members
+
     public static SymbolTable top;
     public static SymbolTable root;
     private static Stack<SymbolTable> stack = new Stack<>();
@@ -35,8 +37,6 @@ public class SymbolTable {
         this(null);
         built_in.add("printf");
         built_in.add("scanf");
-        built_in.add("malloc");
-        built_in.add("free");
     }
 
     public SymbolTable(SymbolTable pre) {
@@ -44,8 +44,6 @@ public class SymbolTable {
         this.items = new HashMap<>();
         built_in.add("printf");
         built_in.add("scanf");
-        built_in.add("malloc");
-        built_in.add("free");
     }
 
     public static Stack<SymbolTable> getStack() {

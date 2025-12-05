@@ -48,6 +48,7 @@ public class MainAccessVisitor extends Visitor<Void>{
                 break;
             }
         }
+
         while (!queue.isEmpty()) {
             FunctionDefinition currentFunction = queue.poll();
             List<DependencyNode> dependencies = functionDefinitionListHashMap.get(currentFunction);
@@ -114,8 +115,6 @@ public class MainAccessVisitor extends Visitor<Void>{
     @Override
     public Void visit(CompoundStatement compoundStatement) {
         for (BlockItem blockItem: compoundStatement.getBlockItems()) {
-
-
             if(blockItem instanceof ForStatement ||blockItem instanceof WhileStatement||blockItem instanceof  SelectionStatement)
             {
                 addToScope(blockItem);
@@ -292,6 +291,59 @@ public class MainAccessVisitor extends Visitor<Void>{
         return count;
     }
 
+    private void printBlockItemTree(BlockItem blockItem) {
+        if (blockItem == null) return;
+
+        // Print type and block size if available
+
+        if (blockItem instanceof ForStatement  ) {
+            var blk = (ForStatement) blockItem;
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (
+                blockItem instanceof SelectionStatement ) {
+            var blk = (SelectionStatement) blockItem;
+            if(blk.getIfExpression() instanceof ConstantExpression){
+            }
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (blockItem instanceof WhileStatement
+                 ) {
+            var blk = (WhileStatement) blockItem;
+            if(blk.getExpression() instanceof ConstantExpression){
+            }
+
+
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+                printBlockItemTree(child);
+            }
+        }
+        else if(blockItem instanceof Declaration){
+            var iniDecLi=((Declaration) blockItem).getInitDeclaratorList();
+            if(iniDecLi !=null){
+                var expr=iniDecLi.getInitDeclaratorSingle().getInitializer();
+
+                if(expr instanceof InitializerExpression){
+                    var expr2=((InitializerExpression) expr).getExpression();
+                    expr2.accept(this);
+//                    if(expr2 instanceof BinaryExpression) {
+//                    }
+//                    if(expr2 instanceof PostFixExpression) {
+//                    }
+                }
+
+            }
+
+
+
+
+        }
+    }
 
     @Override
     public Void visit(FunctionDefinition functionDefinition) {
@@ -412,16 +464,29 @@ public class MainAccessVisitor extends Visitor<Void>{
 
     @Override
     public Void visit(ArgumentExpression node) {
+//        if (node.getArgumentExpressionList() != null)
+//            node.getArgumentExpressionList().accept(this);
+//        if (node.getExpression() != null)
+//            node.getExpression().accept(this);
+
         return null;
     }
 
     @Override
     public Void visit(ArrayIndexedExpression node) {
+//        if (node.getOutExpression() != null)
+//            node.getOutExpression().accept(this);
+//        if (node.getInExpression() != null)
+//            node.getInExpression().accept(this);
         return null;
     }
 
     @Override
     public Void visit(AssignmentExpression node) {
+//        if (node.getLeftOperand() != null)
+//            node.getLeftOperand().accept(this);
+//        if (node.getRightOperand() != null)
+//            node.getRightOperand().accept(this);
         return null;
     }
 
@@ -436,16 +501,25 @@ public class MainAccessVisitor extends Visitor<Void>{
 
     @Override
     public Void visit(CastExpressionDigit node) {
+        // Leaf node (e.g., a literal), nothing to visit
         return null;
     }
 
     @Override
     public Void visit(CastExpressionTypeName node) {
+//        if (node.getTypeName() != null)
+//            node.getTypeName().accept(this);
+//        if (node.getCastExpression() != null)
+//            node.getCastExpression().accept(this);
         return null;
     }
 
     @Override
     public Void visit(CommaExpression node) {
+//        if (node.getFirstExpression() != null)
+//            node.getFirstExpression().accept(this);
+//        for (Expression expr : node.getExpressionList()) {
+//            if (expr != null) expr.accept(this);
 //        }
         return null;
     }
@@ -458,21 +532,34 @@ public class MainAccessVisitor extends Visitor<Void>{
 
     @Override
     public Void visit(IdentifierExpression node) {
+//        if (node.getIdentifierNode() != null)
+//            node.getIdentifierNode().accept(this);
         return null;
     }
 
     @Override
     public Void visit(IfExpressionExpression node) {
+//        if (node.getCondition() != null)
+//            node.getCondition().accept(this);
+//        if (node.getYes() != null)
+//            node.getYes().accept(this);
+//        if (node.getNo() != null)
+//            node.getNo().accept(this);
         return null;
     }
 
     @Override
     public Void visit(PostFixExpression node) {
+
+//        if (node.getLeftOperand() != null)
+//            node.getLeftOperand().accept(this);
         return null;
     }
 
     @Override
     public Void visit(SimpleExpression node) {
+//        if (node.getExpression() != null)
+//            node.getExpression().accept(this);
         return null;
     }
 
@@ -483,16 +570,26 @@ public class MainAccessVisitor extends Visitor<Void>{
 
     @Override
     public Void visit(TypeCastingExpression node) {
+//        if (node.getTypeName() != null)
+//            node.getTypeName().accept(this);
+//        if (node.getCastExpression() != null)
+//            node.getCastExpression().accept(this);
         return null;
     }
 
     @Override
     public Void visit(TypeInExpression node) {
+//        if (node.getInitializerList() != null)
+//            node.getInitializerList().accept(this);
+//        if (node.getTypeName() != null)
+//            node.getTypeName().accept(this);
         return null;
     }
 
     @Override
     public Void visit(UnaryExpression node) {
+//        if (node.getLeftOperand() != null)
+//            node.getLeftOperand().accept(this);
         return null;
     }
 
@@ -548,6 +645,8 @@ public class MainAccessVisitor extends Visitor<Void>{
 
     @Override
     public Void visit(DesignatorExpression node) {
+//        if (node.getExpression() != null)
+//            node.getExpression().accept(this);
         return null;
     }
 

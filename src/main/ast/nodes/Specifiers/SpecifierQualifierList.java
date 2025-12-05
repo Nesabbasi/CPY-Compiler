@@ -26,4 +26,6 @@ public  class SpecifierQualifierList extends Node {
     public <T> T accept(IVisitor<T> visitor) {
         return visitor.visit(this);
     }
+
+    //public abstract void AddDeclarationSpecifier(DeclarationSpecifier ds);
 }

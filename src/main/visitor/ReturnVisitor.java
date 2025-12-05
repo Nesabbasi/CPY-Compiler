@@ -99,7 +99,13 @@ public class ReturnVisitor extends Visitor<Void>{
 
             }
         }
+
+
+
+        //System.out.println(mappingFunction);
+      
         optimizedReturn = newOptimizedReturn;
+
         return null;
     }
 
@@ -117,6 +123,7 @@ public class ReturnVisitor extends Visitor<Void>{
     }
 
     public Integer findMatchingElse(List<Integer> mappedValues, List<BlockItem> optimizedReturn_) {
+
         for (int i = 0; i < mappedValues.size(); i++) {
             if (mappedValues.get(i) == 3) {
                 // Find nearest 1 before i
@@ -140,13 +147,13 @@ public class ReturnVisitor extends Visitor<Void>{
                     }
 
                     if (allHaveReturn) {
-                        return i;
+                        return i; // Found a 3 with all true in range
                     }
                 }
             }
         }
 
-        return null;
+        return null; // No match found
     }
 
     private List <Integer> mapFunction(List<BlockItem> blockItems) {
@@ -168,12 +175,12 @@ public class ReturnVisitor extends Visitor<Void>{
                         result.add(3);
                         break;
                     default:
-                        result.add(4);
+                        result.add(4); // fallback
                 }
             }
         }
 
-        return result;
+        return result; // Remove trailing space
     }
 
 
@@ -357,6 +364,60 @@ public class ReturnVisitor extends Visitor<Void>{
         }
 
         return count;
+    }
+
+    private void printBlockItemTree(BlockItem blockItem) {
+        if (blockItem == null) return;
+
+        // Print type and block size if available
+
+        if (blockItem instanceof ForStatement  ) {
+            var blk = (ForStatement) blockItem;
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (
+                blockItem instanceof SelectionStatement ) {
+            var blk = (SelectionStatement) blockItem;
+            if(blk.getIfExpression() instanceof ConstantExpression){
+            }
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (blockItem instanceof WhileStatement
+                 ) {
+            var blk = (WhileStatement) blockItem;
+            if(blk.getExpression() instanceof ConstantExpression){
+            }
+
+
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+                printBlockItemTree(child);
+            }
+        }
+        else if(blockItem instanceof Declaration){
+            var iniDecLi=((Declaration) blockItem).getInitDeclaratorList();
+            if(iniDecLi !=null){
+                var expr=iniDecLi.getInitDeclaratorSingle().getInitializer();
+
+                if(expr instanceof InitializerExpression){
+                    var expr2=((InitializerExpression) expr).getExpression();
+                    expr2.accept(this);
+//                    if(expr2 instanceof BinaryExpression) {
+//                    }
+//                    if(expr2 instanceof PostFixExpression) {
+//                    }
+                }
+
+            }
+
+
+
+
+        }
     }
 
     @Override

@@ -13,7 +13,14 @@ import main.ast.nodes.Statements.*;
 import main.ast.nodes.TypeSpecifiers.*;
 import main.ast.nodes.Expressions.*;
 
-import java.util.List;
+/*GOALs:
+*   1. print out scope changes each time a new scope starts
+*   2. print the identifier if it is initialized
+*   3. print the identifier if it is used
+*   4. print out the name of the function when it is defined
+*   5. print out the name of the function when it is used
+*
+* */
 
 public abstract class Visitor<T> implements IVisitor<T> {
     @Override
@@ -280,10 +287,7 @@ public abstract class Visitor<T> implements IVisitor<T> {
     public T visit(DesignatorIdentifier designatorIdentifier){return null;}
     @Override
     public T visit(InitializerInitializerList initializerInitializerList){return null;}
-    @Override
-   public T visit(IdentifierExpression identifierExpression, List<DeclarationSpecifier> list){return null;}
-    @Override
-    public T visit(SimpleExpression simpleExpression, List<DeclarationSpecifier> list){return null;};
+
     @Override
     public T visit(IdentifierDeclarator identifierDeclarator){return null;}
 
@@ -307,12 +311,6 @@ public abstract class Visitor<T> implements IVisitor<T> {
 
     @Override
     public T visit(NestedDirectAbstractFunction nestedDirectAbstractFunction){return null;}
-    @Override
-    public T visit(ProblemedType problemedType){return null;};
-
-    @Override
-    public T visit(StringType stringType){return null;};
-
 
 
 }

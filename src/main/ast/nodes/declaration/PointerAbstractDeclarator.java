@@ -9,5 +9,4 @@ public abstract class PointerAbstractDeclarator extends AbstractDeclarator{
     public  void setExpression(Expression expression){}
     public void setParameterList(ParameterList parameterList) {}
     public void setIdentifierList(IdentifierList identifierList) {}
-
 }

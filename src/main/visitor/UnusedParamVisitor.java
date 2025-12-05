@@ -20,6 +20,8 @@ import org.antlr.v4.runtime.misc.Pair;
 
 import java.util.*;
 
+///////
+
 public class UnusedParamVisitor extends Visitor<Void>{
     private FunctionDefinition currentFunctionDefinition;
     private Stack<Pair<BlockItem, Integer>> nodeStack = new Stack<>();
@@ -121,13 +123,11 @@ public class UnusedParamVisitor extends Visitor<Void>{
                 compoundStatement.setBlockItems(blockItemList);
                 NameAnalyzer my_name_analyzer = new NameAnalyzer();
                 my_name_analyzer.visit(currentProgram);
-
             }
             else {
                 break;
             }
         }
-
         return null;
     }
 
@@ -140,7 +140,6 @@ public class UnusedParamVisitor extends Visitor<Void>{
             BlockItem top=nodeStack.peek().a;
             while(!nodeStack.isEmpty() && nodeStack.peek().a.getTabCounter() >= tabCount)
             {
-               // top=nodeStack.peek().a;
                 nodeStack.pop();
             }
             if(nodeStack.empty()){
@@ -149,8 +148,6 @@ public class UnusedParamVisitor extends Visitor<Void>{
             else{
                 nodeStack.peek().a.AddBlockItem(blockItem);
             }
-
-
         }
     }
 
@@ -165,7 +162,7 @@ public class UnusedParamVisitor extends Visitor<Void>{
     public Void visit(SelectionStatement selectionStatement) {
 
         if (selectionStatement.getFinalCompoundStatement2()!= null)
-        selectionStatement.getFinalCompoundStatement2().accept(this);
+      selectionStatement.getFinalCompoundStatement2().accept(this);
         return null;
     }
 
@@ -267,27 +264,62 @@ public class UnusedParamVisitor extends Visitor<Void>{
         for (BlockItem blockItem : blockItemList) {
             if (blockItem instanceof SelectionStatement) {
                 SelectionStatement sel = (SelectionStatement) blockItem;
-
                 if (!sel.isElse() && "IF".equals(sel.getSelectionVariable().toString())) {
-                    count++; // count only IFs
+                    count++;
                 }
             } else {
-                count++; // count everything else
+                count++;
             }
         }
-
         return count;
     }
 
+    private void printBlockItemTree(BlockItem blockItem) {
+        if (blockItem == null) return;
+        if (blockItem instanceof ForStatement  ) {
+            var blk = (ForStatement) blockItem;
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (
+                blockItem instanceof SelectionStatement ) {
+            var blk = (SelectionStatement) blockItem;
+            if(blk.getIfExpression() instanceof ConstantExpression){
+            }
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (blockItem instanceof WhileStatement
+                 ) {
+            var blk = (WhileStatement) blockItem;
+            if(blk.getExpression() instanceof ConstantExpression){
+            }
 
+
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+                printBlockItemTree(child);
+            }
+        }
+        else if(blockItem instanceof Declaration){
+            var iniDecLi=((Declaration) blockItem).getInitDeclaratorList();
+            if(iniDecLi !=null){
+                var expr=iniDecLi.getInitDeclaratorSingle().getInitializer();
+                if(expr instanceof InitializerExpression){
+                    var expr2=((InitializerExpression) expr).getExpression();
+                    expr2.accept(this);
+                }
+            }
+        }
+    }
 
     @Override
     public Void visit(FunctionDefinition functionDefinition) {
         this.currentFunctionDefinition = functionDefinition;
         if (functionDefinition.getDeclarationSpecifiers() != null) {
-
             functionDefinition.getDeclarationSpecifiers().accept(this);
-
         }
         if (functionDefinition.getDeclarator_() != null)
             functionDefinition.getDeclarator_().accept(this);
@@ -296,8 +328,6 @@ public class UnusedParamVisitor extends Visitor<Void>{
         if (functionDefinition.getFinalCompoundStatement2() != null)
             functionDefinition.getFinalCompoundStatement2().accept(this);
         SymbolTable symbolTable=functionDefinition.getSymbol_table();
-        System.out.println();
-
         return null;
     }
 

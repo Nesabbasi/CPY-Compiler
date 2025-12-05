@@ -7,6 +7,7 @@ import java.util.List;
 
 public class StringExpression extends Expression{
 
+
     public List<String> getExpressions() {
         return expressions;
     }

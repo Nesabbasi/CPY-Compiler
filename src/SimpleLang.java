@@ -1,5 +1,4 @@
 import main.ast.nodes.Program;
-import main.ast.nodes.Specifiers.TypeSpecifier;
 import main.ast.nodes.declaration.FunctionDefinition;
 import main.grammar.SimpleLangLexer;
 import main.grammar.SimpleLangParser;
@@ -25,33 +24,45 @@ public class SimpleLang {
         TestVisitor my_visitor = new TestVisitor();
         my_visitor.visit(program);
 
-        CompoundVisitor compoundVisitor=new CompoundVisitor();
-        compoundVisitor.visit(program);
+        ReturnVisitor returnVisitor=new ReturnVisitor();
+        returnVisitor.visit(program);
 
-        NameAnalyzer my_name_analyzer = new NameAnalyzer();
-        my_name_analyzer.visit(program);
-        HashMap<FunctionDefinition, List<DependencyNode>> temp=my_name_analyzer.getFunctionDefinitionDependencyNodeHashMap();
+       NameAnalyzer my_name_analyzer = new NameAnalyzer();
+       my_name_analyzer.visit(program);
+       HashMap<FunctionDefinition, List<DependencyNode>> temp=my_name_analyzer.getFunctionDefinitionDependencyNodeHashMap();
         for(String m:my_name_analyzer.getMessages()){
             System.out.println(m);
         }
         if(my_name_analyzer.getMessages().size()==0){
+            UnusedDecVisitor unusedDecVisitor =new UnusedDecVisitor();
+            unusedDecVisitor.visit(program);
+            my_name_analyzer.visit(program);
+            temp=my_name_analyzer.getFunctionDefinitionDependencyNodeHashMap();
+
+
+            MainAccessVisitor mainAccessVisitor=new MainAccessVisitor(temp);
+            mainAccessVisitor.visit(program);
+            UnusedParamVisitor unusedParamVisitor=new UnusedParamVisitor();
+            unusedParamVisitor.setFunctionDefinitionListHashMap(temp);
+            unusedParamVisitor.visit(program);
+            my_name_analyzer.visit(program);
+            temp=my_name_analyzer.getFunctionDefinitionDependencyNodeHashMap();
+            mainAccessVisitor=new MainAccessVisitor(temp);
+            mainAccessVisitor.visit(program);
+
+            PrintVisitor printVisitor = new PrintVisitor();
+            printVisitor.visit(program);
+            for(String m:printVisitor.getMessages()){
+                System.out.println(m);
+            }
         }
 
-        InitializerError initializerError=new InitializerError();
-        initializerError.visit(program);
-        for(String m:initializerError.getMessages()){
-            System.out.println(m);
+
+        if(my_name_analyzer.getMessages().size()==0){
+
         }
-        MallocatioAgg mallocatioAgg =new MallocatioAgg();
-        mallocatioAgg.visit(program);
-        FreeVisitor freeVisitor=new FreeVisitor();
-        freeVisitor.setMallocedVariables(mallocatioAgg.getMallocedVariables());
-        freeVisitor.visit(program);
-        TypeChecker typeChecker=new TypeChecker();
-        typeChecker.visit(program);
 
         SymbolTable.root.hashCode();
-
         System.out.println();
     }
 }

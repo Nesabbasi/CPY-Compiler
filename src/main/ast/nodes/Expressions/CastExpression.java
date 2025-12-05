@@ -6,4 +6,10 @@ public abstract class CastExpression extends Node{
     public CastExpression() {
 
     }
+
+
+//    @Override
+//    public <T> T accept(IVisitor<T> visitor) {
+//        return visitor.visit(this);
+//    }
 }

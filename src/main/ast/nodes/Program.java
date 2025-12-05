@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Program extends Node{
+    //private List<TranslationUnit> translationUnits;
     public Program() {
 
     }
@@ -21,6 +22,7 @@ public class Program extends Node{
     }
 
     private SymbolTable symbolTable;
+    //public void addTranslationUnit(TranslationUnit tu){translationUnits.add(tu);}
 
     public TranslationUnit getTranslationUnit() {
         return translationUnit;

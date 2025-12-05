@@ -10,16 +10,7 @@ public class Pointer extends AbstractDeclarator {
     ArrayList <Integer> constCount=new ArrayList<>();
     Integer start=0;
     Integer tempCount=0;
-    public void addNumStar(){numStar++;}
-    public Integer getNumStar() {
-        return numStar;
-    }
 
-    public void setNumStar(Integer numStar) {
-        this.numStar = numStar;
-    }
-
-    Integer numStar=0;
     public ArrayList<Integer> getConstCount() {
         return constCount;
     }
@@ -51,8 +42,8 @@ public class Pointer extends AbstractDeclarator {
         else{
             start=1;
         }
-        tempCount=0;
-    }
+
+        tempCount=0;}
     public void addCount(){tempCount+=1;}
     @Override
     public <T> T accept(IVisitor<T> visitor) {

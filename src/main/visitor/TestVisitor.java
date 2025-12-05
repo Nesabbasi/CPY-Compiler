@@ -251,7 +251,59 @@ public class TestVisitor extends Visitor<Void>{
         return count;
     }
 
+    private void printBlockItemTree(BlockItem blockItem) {
+        if (blockItem == null) return;
 
+        // Print type and block size if available
+
+        if (blockItem instanceof ForStatement  ) {
+            var blk = (ForStatement) blockItem;
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (
+                blockItem instanceof SelectionStatement ) {
+            var blk = (SelectionStatement) blockItem;
+            if(blk.getIfExpression() instanceof ConstantExpression){
+            }
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (blockItem instanceof WhileStatement
+                 ) {
+            var blk = (WhileStatement) blockItem;
+            if(blk.getExpression() instanceof ConstantExpression){
+            }
+
+
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+                printBlockItemTree(child);
+            }
+        }
+        else if(blockItem instanceof Declaration){
+            var iniDecLi=((Declaration) blockItem).getInitDeclaratorList();
+            if(iniDecLi !=null){
+                var expr=iniDecLi.getInitDeclaratorSingle().getInitializer();
+
+                if(expr instanceof InitializerExpression){
+                    var expr2=((InitializerExpression) expr).getExpression();
+                    expr2.accept(this);
+//                    if(expr2 instanceof BinaryExpression) {
+//                    }
+//                    if(expr2 instanceof PostFixExpression) {
+//                    }
+                }
+
+            }
+
+
+
+
+        }
+    }
 
     @Override
     public Void visit(FunctionDefinition functionDefinition) {

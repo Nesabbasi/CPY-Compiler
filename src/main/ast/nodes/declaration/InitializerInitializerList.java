@@ -12,11 +12,13 @@ public class InitializerInitializerList extends Initializer {
     public void setInitializerList(InitializerList initializerList) {
         this.initializerList = initializerList;
     }
+
     private InitializerList initializerList;
 
     public InitializerInitializerList(InitializerList initializerList) {
         this.initializerList = initializerList;
     }
+
 
     @Override
     public <T> T accept(IVisitor<T> visitor) {

@@ -1,20 +1,5 @@
-
-
-
-FuncDec first_func(){
-   int y;
-   y = 555-123;
-   char x;
-   x = 'F';
-   return x+y;
-}
-
-main(){
-    string tmp;
-    tmp = "hello ";
-    tmp = tmp + first_func();
-    if(tmp == "6")
-        if(562 >= 128)
-            tmp = 68;
-    return tmp;
-}
+void main():
+    int a = 5, b = 6
+    a *= b++ + --a * 7 - a
+    b += sizeof(a)
+end

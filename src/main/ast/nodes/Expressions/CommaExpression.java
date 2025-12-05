@@ -7,6 +7,9 @@ import java.util.List;
 
 public class CommaExpression extends Expression{
 
+
+    //Expression expression;
+
     public void setFirstExpression(Expression firstExpression) {
         this.firstExpression = firstExpression;
     }
@@ -24,6 +27,8 @@ public class CommaExpression extends Expression{
         return firstExpression;
     }
 
+    //@Override
+    //@Override
     public void addExpression(Expression e) {
         expressionList.add(e);
     }
@@ -35,7 +40,7 @@ public class CommaExpression extends Expression{
         this.firstExpression = expression;
     }
 
-    @Override
+        @Override
     public <T> T accept(IVisitor<T> visitor) {
         return visitor.visit(this);
     }

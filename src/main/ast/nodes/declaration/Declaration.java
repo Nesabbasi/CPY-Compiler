@@ -9,7 +9,6 @@ import java.util.List;
 public class Declaration extends ExternalDeclaration{
     public Declaration() {
     }
-    public DeclarationSpecifier getType(){return declarationSpecifiers_.getDeclarationSpecifier_().get(0);}
     public void setInitDeclaratorList(InitDeclaratorList initDeclaratorList) {
         this.initDeclaratorList = initDeclaratorList;
     }

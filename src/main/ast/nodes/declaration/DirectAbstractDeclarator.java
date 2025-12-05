@@ -9,6 +9,7 @@ import main.visitor.IVisitor;
 public abstract class DirectAbstractDeclarator extends Node {
     public void setParameterList(ParameterList p){}
     public void setExpression(Expression size){}
+
 }
 
 

@@ -4,6 +4,7 @@ import main.visitor.IVisitor;
 
 public class SimpleExpression extends Expression{
 
+
     Expression expression;
 
     public SimpleExpression(Expression expression) {

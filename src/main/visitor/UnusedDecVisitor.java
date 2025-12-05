@@ -56,7 +56,6 @@ public class UnusedDecVisitor extends Visitor<Void>{
 
     @Override
     public Void visit(IdentifierNode identifierNode) {
-        // Assume this means the variable is being *used*
         return null;
     }
 
@@ -79,7 +78,6 @@ public class UnusedDecVisitor extends Visitor<Void>{
 
     @Override
     public Void visit(CompoundStatement compoundStatement) {
-
         while (true) {
             List<BlockItem> toRemove = new ArrayList<>();
             for (BlockItem blockItem : compoundStatement.getBlockItems()) {
@@ -99,12 +97,14 @@ public class UnusedDecVisitor extends Visitor<Void>{
                 }
                 blockItem.accept(this);
             }
+
             if (!(toRemove.isEmpty())) {
                 List <BlockItem> blockItemList= compoundStatement.getBlockItems();
                 blockItemList.removeAll(toRemove);
                 compoundStatement.setBlockItems(blockItemList);
                 NameAnalyzer my_name_analyzer = new NameAnalyzer();
                 my_name_analyzer.visit(currentProgram);
+
             }
             else {
                 break;
@@ -122,7 +122,6 @@ public class UnusedDecVisitor extends Visitor<Void>{
             BlockItem top=nodeStack.peek().a;
             while(!nodeStack.isEmpty() && nodeStack.peek().a.getTabCounter() >= tabCount)
             {
-               // top=nodeStack.peek().a;
                 nodeStack.pop();
             }
             if(nodeStack.empty()){
@@ -159,7 +158,6 @@ public class UnusedDecVisitor extends Visitor<Void>{
             doWhileStatement.getStatement().accept(this);
         if (doWhileStatement.getExpression() != null)
             doWhileStatement.getExpression().accept(this);
-
         return null;
     }
 
@@ -188,7 +186,6 @@ public class UnusedDecVisitor extends Visitor<Void>{
                 blk.accept(this);
             }
         }
-
         return null;
     }
 
@@ -276,6 +273,59 @@ public class UnusedDecVisitor extends Visitor<Void>{
         return count;
     }
 
+    private void printBlockItemTree(BlockItem blockItem) {
+        if (blockItem == null) return;
+
+        // Print type and block size if available
+
+        if (blockItem instanceof ForStatement  ) {
+            var blk = (ForStatement) blockItem;
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (
+                blockItem instanceof SelectionStatement ) {
+            var blk = (SelectionStatement) blockItem;
+            if(blk.getIfExpression() instanceof ConstantExpression){
+            }
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+            }
+        }
+        else if (blockItem instanceof WhileStatement
+                 ) {
+            var blk = (WhileStatement) blockItem;
+            if(blk.getExpression() instanceof ConstantExpression){
+            }
+
+
+            for (BlockItem child : blk.getBlockItemList()) {
+                printBlockItemTree(child);
+                printBlockItemTree(child);
+            }
+        }
+        else if(blockItem instanceof Declaration){
+            var iniDecLi=((Declaration) blockItem).getInitDeclaratorList();
+            if(iniDecLi !=null){
+                var expr=iniDecLi.getInitDeclaratorSingle().getInitializer();
+
+                if(expr instanceof InitializerExpression){
+                    var expr2=((InitializerExpression) expr).getExpression();
+                    expr2.accept(this);
+//                    if(expr2 instanceof BinaryExpression) {
+//                    }
+//                    if(expr2 instanceof PostFixExpression) {
+//                    }
+                }
+
+            }
+
+
+
+
+        }
+    }
 
     @Override
     public Void visit(FunctionDefinition functionDefinition) {

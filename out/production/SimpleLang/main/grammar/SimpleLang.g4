@@ -45,7 +45,7 @@ declarationList returns [DeclarationList declarationListRet]
 
 expression returns [Expression  expressionRet]
   :
-  id=Identifier { $expressionRet=new IdentifierExpression($id.text,$id.line) ;
+  id=Identifier { $expressionRet=new IdentifierExpression($id.text) ;
       $expressionRet.setLine($id.line);}
   | c=Constant
   { $expressionRet=new ConstantExpression ($c.text) ;$expressionRet.setLine($c.line);    }
@@ -71,6 +71,7 @@ expression returns [Expression  expressionRet]
    { $expressionRet=new PostFixExpression($leftOperand.expressionRet,$operator.text) ;
     $expressionRet.setLine($operator.line);
    }
+  //| expression MinusMinus// { $expressionRet=new Expression() ; }
   |
   {$expressionRet=new UnaryExpression();}
    (uo1=(PlusPlus  | MinusMinus | Sizeof)
@@ -89,11 +90,13 @@ expression returns [Expression  expressionRet]
        | l=LeftParen e=expression RightParen
        {$expressionRet.setExpression($e.expressionRet);
          $expressionRet.setLine($l.line);}
+         //{$expressionRet=new UnaryExpression($e.expressionRet);}
        | l=LeftParen t=typeName RightParen LeftBrace il=initializerList Comma? RightBrace
        {      ($expressionRet).setTypeName($t.typeNameRet);
                 ($expressionRet).setInitializerList($il.initializerListRet);
                  $expressionRet.setLine($l.line);
                 }
+     //  {$expressionRet=new UnaryExpression($t.typeNameRet,$il.initializerListRet);}
 
        | (uo=unaryOperator)
         (ce=castExpression)
@@ -101,12 +104,14 @@ expression returns [Expression  expressionRet]
               ($expressionRet).setOperand($uo.unaryOperatorRet);
                 ($expressionRet).setLeftOperand($ce.castExpressionRet);
         }
+        // { $expressionRet=new UnaryExpression($ce.castExpressionRet,$uo.unaryOperatorRet);}
        | s2=Sizeof LeftParen t=typeName RightParen
        {
        $expressionRet.setTypeName($t.typeNameRet);
        $expressionRet.setOperand(UnaryOperator.fromString($s2.text));
         $expressionRet.setLine($s2.line);
        }
+       //{$expressionRet=new UnaryExpression($t.typeNameRet);}
     )
 
 
@@ -128,10 +133,13 @@ expression returns [Expression  expressionRet]
   | leftOperand=expression
    ao=assignmentOperator
    rightOperand=expression
-    { $expressionRet=new AssignmentExpression($leftOperand.expressionRet,$ao.assignmentOperatorRet,$rightOperand.expressionRet) ;
-       $expressionRet.setLine($ao.assignmentOperatorRet.getLine());
-    }
+    { $expressionRet=new AssignmentExpression($leftOperand.expressionRet,$ao.assignmentOperatorRet,$rightOperand.expressionRet) ; }
+//  | e1=expression{$expressionRet= new CommaExpression($e1.expressionRet);}
+//   (c=Comma e2=expression{$expressionRet.addExpression($e2.expressionRet);
+//   $expressionRet.setLine($c.line);})+ //{ $expressionRet=new Expression() ; }
    ;
+
+
 
 argumentExpressionList returns [ArgumentExpressionList argumentExpressionListRet]
   : e1=expression{$argumentExpressionListRet= new ArgumentExpressionList($e1.expressionRet);
@@ -173,7 +181,7 @@ declarationSpecifier returns [DeclarationSpecifier  declarationSpecifierRet]
 
 initDeclaratorList returns [InitDeclaratorList initDeclaratorListRet]
     : {$initDeclaratorListRet=new InitDeclaratorList(); }
-    (id=initDeclarator{$initDeclaratorListRet.AddInitDeclarator($id.initDeclaratorRet);})
+    (id=initDeclarator{$initDeclaratorListRet.setInitDeclaratorSingle($id.initDeclaratorRet);})
     ((c=Comma{$initDeclaratorListRet.setLine($c.line);
     $initDeclaratorListRet.setCommaAvailable(true);})
     (id=initDeclarator{$initDeclaratorListRet.AddInitDeclarator($id.initDeclaratorRet);}))* ;
@@ -181,8 +189,7 @@ initDeclaratorList returns [InitDeclaratorList initDeclaratorListRet]
 initDeclarator returns [InitDeclarator initDeclaratorRet]
     : {$initDeclaratorRet=new InitDeclarator();}
    (d=declarator{$initDeclaratorRet.setDeclarator($d.declaratorRet);})
-   (a=Assign{$initDeclaratorRet.setAssignmentOperator(AssignmentOperator.fromString($a.text) );
-   $initDeclaratorRet.setLine($a.line);}
+   (a=Assign{$initDeclaratorRet.setAssignmentOperator(AssignmentOperator.fromString($a.text) );}
    (i=initializer{$initDeclaratorRet.setInitializer($i.initializerRet);
   }))? ;
 
@@ -196,7 +203,7 @@ typeSpecifier returns [TypeSpecifier typeSpecifierRet]
     | (d=Double { $typeSpecifierRet = new DoubleType(); $typeSpecifierRet.setLine($d.line); })
     | (si=Signed { $typeSpecifierRet = new SignedType(); $typeSpecifierRet.setLine($si.line); })
     | (u=Unsigned { $typeSpecifierRet = new UnsignedType(); $typeSpecifierRet.setLine($u.line); })
-    | (b=Bool {$typeSpecifierRet = new BoolType();   $typeSpecifierRet.setLine($b.line); })
+    | (b=Bool {  $typeSpecifierRet.setLine($b.line); })
     | (id=Identifier { $typeSpecifierRet = new IdentifierType($id.text); $typeSpecifierRet.setLine($id.line); });
 
 
@@ -226,7 +233,7 @@ directDeclarator returns [DirectDeclarator directDeclaratorRet]
 
 pointer returns [Pointer pointerRet]
     : {$pointerRet= new Pointer();}
-    ((Star{$pointerRet.setTempCount();$pointerRet.addNumStar();}) ((Const{$pointerRet.addCount();})+)?)+ ;
+    ((Star{$pointerRet.setTempCount();}) ((Const{$pointerRet.addCount();})+)?)+ ;
 
 parameterList returns [ParameterList parameterListRet]
     :{$parameterListRet=new ParameterList();}
@@ -345,6 +352,12 @@ $selectionStatementRet.setLine($i.line);
       Colon Newline
  ;
 
+
+ // (s1=statement{$selectionStatementRet.setIfStatement($s1.statementRet);})
+// (Else statement)?+
+// ((e2=Else{$selectionStatementRet.setLine($e2.line);}) Colon/*(s2=statement{$selectionStatementRet.setElseStatement($s2.statementRet);})*/)? ;
+//selectionStatement
+//    : If LeftParen expression RightParen statement (Else statement)? ;
 iterationStatement returns [IterationStatement iterationStatementRet]
    :
     w=While
@@ -353,7 +366,7 @@ iterationStatement returns [IterationStatement iterationStatementRet]
     $iterationStatementRet.setExpression($e1.expressionRet);
     $iterationStatementRet.setLine($w.line);
     })
-     RightParen Colon (Newline)+
+     RightParen Colon (Newline)+//(s1=statement{$iterationStatementRet.setStatement($s1.statementRet);})
     | d=Do (s=statement{
       $iterationStatementRet=new DoWhileStatement();
     $iterationStatementRet.setStatement($s.statementRet);
@@ -366,7 +379,7 @@ iterationStatement returns [IterationStatement iterationStatementRet]
     $iterationStatementRet.setForCondition($f.forConditionRet);
     $iterationStatementRet.setLine($f1.line);
     })
-    RightParen Colon (Newline)+;
+    RightParen Colon (Newline)+;//(s=statement{$iterationStatementRet.setStatement($s.statementRet);}) ;
 
 forCondition returns [ForCondition forConditionRet]
     : {$forConditionRet=new ForCondition();}

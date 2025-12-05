@@ -1,4 +1,4 @@
-// Generated from /Users/nesa/Desktop/Project/src/main/grammar/SimpleLang.g4 by ANTLR 4.13.1
+// Generated from D:/Universitat/phase-2-ce-Mzmou/src/main/grammar/SimpleLang.g4 by ANTLR 4.13.2
 package main.grammar;
 
     import main.ast.nodes.*;
@@ -23,9 +23,9 @@ import java.util.List;
 import java.util.Iterator;
 import java.util.ArrayList;
 
-@SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue"})
+@SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue", "this-escape"})
 public class SimpleLangParser extends Parser {
-	static { RuntimeMetaData.checkVersion("4.13.1", RuntimeMetaData.VERSION); }
+	static { RuntimeMetaData.checkVersion("4.13.2", RuntimeMetaData.VERSION); }
 
 	protected static final DFA[] _decisionToDFA;
 	protected static final PredictionContextCache _sharedContextCache =
@@ -679,7 +679,7 @@ public class SimpleLangParser extends Parser {
 				{
 				setState(142);
 				((ExpressionContext)_localctx).id = match(Identifier);
-				 ((ExpressionContext)_localctx).expressionRet = new IdentifierExpression((((ExpressionContext)_localctx).id!=null?((ExpressionContext)_localctx).id.getText():null),(((ExpressionContext)_localctx).id!=null?((ExpressionContext)_localctx).id.getLine():0)) ;
+				 ((ExpressionContext)_localctx).expressionRet = new IdentifierExpression((((ExpressionContext)_localctx).id!=null?((ExpressionContext)_localctx).id.getText():null)) ;
 				      _localctx.expressionRet.setLine((((ExpressionContext)_localctx).id!=null?((ExpressionContext)_localctx).id.getLine():0));
 				}
 				break;
@@ -993,9 +993,7 @@ public class SimpleLangParser extends Parser {
 						((ExpressionContext)_localctx).ao = assignmentOperator();
 						setState(236);
 						((ExpressionContext)_localctx).rightOperand = expression(2);
-						 ((ExpressionContext)_localctx).expressionRet = new AssignmentExpression(((ExpressionContext)_localctx).leftOperand.expressionRet,((ExpressionContext)_localctx).ao.assignmentOperatorRet,((ExpressionContext)_localctx).rightOperand.expressionRet) ;
-						                 _localctx.expressionRet.setLine(((ExpressionContext)_localctx).ao.assignmentOperatorRet.getLine());
-						              
+						 ((ExpressionContext)_localctx).expressionRet = new AssignmentExpression(((ExpressionContext)_localctx).leftOperand.expressionRet,((ExpressionContext)_localctx).ao.assignmentOperatorRet,((ExpressionContext)_localctx).rightOperand.expressionRet) ; 
 						}
 						break;
 					case 4:
@@ -1689,7 +1687,7 @@ public class SimpleLangParser extends Parser {
 			{
 			setState(328);
 			((InitDeclaratorListContext)_localctx).id = initDeclarator();
-			_localctx.initDeclaratorListRet.AddInitDeclarator(((InitDeclaratorListContext)_localctx).id.initDeclaratorRet);
+			_localctx.initDeclaratorListRet.setInitDeclaratorSingle(((InitDeclaratorListContext)_localctx).id.initDeclaratorRet);
 			}
 			setState(339);
 			_errHandler.sync(this);
@@ -1780,7 +1778,6 @@ public class SimpleLangParser extends Parser {
 				setState(346);
 				((InitDeclaratorContext)_localctx).a = match(Assign);
 				_localctx.initDeclaratorRet.setAssignmentOperator(AssignmentOperator.fromString((((InitDeclaratorContext)_localctx).a!=null?((InitDeclaratorContext)_localctx).a.getText():null)) );
-				   _localctx.initDeclaratorRet.setLine((((InitDeclaratorContext)_localctx).a!=null?((InitDeclaratorContext)_localctx).a.getLine():0));
 				{
 				setState(348);
 				((InitDeclaratorContext)_localctx).i = initializer();
@@ -1950,7 +1947,7 @@ public class SimpleLangParser extends Parser {
 				{
 				setState(371);
 				((TypeSpecifierContext)_localctx).b = match(Bool);
-				((TypeSpecifierContext)_localctx).typeSpecifierRet =  new BoolType();   _localctx.typeSpecifierRet.setLine((((TypeSpecifierContext)_localctx).b!=null?((TypeSpecifierContext)_localctx).b.getLine():0)); 
+				  _localctx.typeSpecifierRet.setLine((((TypeSpecifierContext)_localctx).b!=null?((TypeSpecifierContext)_localctx).b.getLine():0)); 
 				}
 				}
 				break;
@@ -2379,7 +2376,7 @@ public class SimpleLangParser extends Parser {
 				{
 				setState(439);
 				match(Star);
-				_localctx.pointerRet.setTempCount();_localctx.pointerRet.addNumStar();
+				_localctx.pointerRet.setTempCount();
 				}
 				setState(448);
 				_errHandler.sync(this);
